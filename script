@@ -1,0 +1,96 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "SatriaXGanis | XCode Suite",
+    LoadingTitle = "SatriaXGanis Neural Interface",
+    LoadingSubtitle = "by Ruinx",
+    ConfigurationSaving = {
+        Enabled = true,
+        FolderName = "SatriaXGanis_Config",
+        FileName = "MainSuite"
+    },
+    Discord = {
+        Enabled = false,
+        Invite = "",
+        RememberJoins = true
+    },
+    KeySystem = false
+})
+
+local FarmingTab = Window:CreateTab("Automation", "fa-microchip")
+local CombatTab = Window:CreateTab("Protection", "fa-shield-halved")
+local PlayerTab = Window:CreateTab("Movement", "fa-person-running")
+
+FarmingTab:CreateSection("Token Optimization")
+
+FarmingTab:CreateToggle({
+    Name = "Auto Farm Tokens",
+    CurrentValue = false,
+    Flag = "TokenFarm",
+    Callback = function(Value)
+        _G.AutoFarm = Value
+        while _G.AutoFarm do
+            task.wait(0.1)
+            local Player = game.Players.LocalPlayer
+            local Character = Player.Character or Player.CharacterAdded:Wait()
+            for _, obj in pairs(game.Workspace:GetDescendants()) do
+                if obj.Name == "Token" or obj.Name == "Coin" then
+                    Character.HumanoidRootPart.CFrame = obj.CFrame
+                    task.wait(0.05)
+                end
+            end
+        end
+    end,
+})
+
+CombatTab:CreateSection("Defensive Protocols")
+
+CombatTab:CreateToggle({
+    Name = "God Mode (Anti-Nexbot)",
+    CurrentValue = false,
+    Flag = "GodMode",
+    Callback = function(Value)
+        _G.GodMode = Value
+        if _G.GodMode then
+            local Player = game.Players.LocalPlayer
+            local Character = Player.Character
+            if Character then
+                Character:FindFirstChild("HumanoidRootPart").CanTouch = false
+            end
+        else
+            local Player = game.Players.LocalPlayer
+            local Character = Player.Character
+            if Character then
+                Character:FindFirstChild("HumanoidRootPart").CanTouch = true
+            end
+        end
+    end,
+})
+
+PlayerTab:CreateSection("Velocity Control")
+
+PlayerTab:CreateSlider({
+    Name = "Walk Speed",
+    Range = {16, 250},
+    Increment = 1,
+    Suffix = "Studs",
+    CurrentValue = 16,
+    Flag = "SpeedSlider",
+    Callback = function(Value)
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+    end,
+})
+
+PlayerTab:CreateSlider({
+    Name = "Jump Power",
+    Range = {50, 500},
+    Increment = 1,
+    Suffix = "Force",
+    CurrentValue = 50,
+    Flag = "JumpSlider",
+    Callback = function(Value)
+        game.Players.LocalPlayer.Character.Humanoid.JumpPower = Value
+    end,
+})
+
+Rayfield:LoadConfiguration()
